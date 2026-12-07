@@ -1,16 +1,3 @@
-# Projeto final - Estruturas de Dados I
-# Tema 5 - Rede de colaboracao entre equipes
-#
-# Vertices: equipes da empresa.
-# Arestas: contato direto entre duas equipes (mao dupla, sem pesos).
-# Regra: equipes podem ser marcadas como indisponiveis; as buscas
-# passam somente por equipes disponiveis.
-
-
-# ---------------------------------------------------------------
-# Pilha e fila (nos encadeados), como no apendice do material
-# ---------------------------------------------------------------
-
 class No:
     def __init__(self, valor, proximo=None):
         self.valor = valor
@@ -61,10 +48,6 @@ class Fila:
         return valor
 
 
-# ---------------------------------------------------------------
-# TAD Grafo (lista de adjacencia, nao direcionado)
-# ---------------------------------------------------------------
-
 class Grafo:
     def __init__(self):
         self._adj = {}
@@ -103,18 +86,12 @@ class Grafo:
         return list(self._adj)
 
 
-# ---------------------------------------------------------------
-# Regra do tema: equipes disponiveis / indisponiveis
-# ---------------------------------------------------------------
-
 class RedeEquipes:
     def __init__(self, grafo):
         self.grafo = grafo
         self.indisponiveis = set()
 
     def buscar_nome(self, texto):
-        # Aceita o nome sem diferenciar maiusculas de minusculas.
-        # Devolve o nome como esta cadastrado ou None se nao existir.
         texto = texto.strip().lower()
         for equipe in self.grafo.vertices():
             if equipe.lower() == texto:
@@ -143,10 +120,6 @@ class RedeEquipes:
                 resultado.append(vizinho)
         return resultado
 
-
-# ---------------------------------------------------------------
-# Buscas (adaptadas do material para pular equipes indisponiveis)
-# ---------------------------------------------------------------
 
 def dfs(rede, origem):
     if not rede.grafo.tem_vertice(origem) or not rede.esta_disponivel(origem):
@@ -195,10 +168,6 @@ def menor_rota(rede, origem, destino):
     return rota
 
 
-# ---------------------------------------------------------------
-# Dados iniciais
-# ---------------------------------------------------------------
-
 def criar_rede():
     grafo = Grafo()
     equipes = [
@@ -226,16 +195,11 @@ def criar_rede():
     for a, b in contatos:
         grafo.adicionar_aresta(a, b)
 
-    # Ouvidoria fica sem contatos de proposito (equipe isolada).
     return RedeEquipes(grafo)
 
 
-# ---------------------------------------------------------------
-# Menu
-# ---------------------------------------------------------------
-
 LINHA = "=" * 56
-SABER_MAIS = "?"  # comando para ver a explicacao da tela atual
+SABER_MAIS = "?"
 
 TITULOS = {
     "2": "Equipes e situacao",
@@ -307,8 +271,6 @@ def mostrar_explicacao(chave):
 
 
 def mostrar_lista_numerada(rede, equipes):
-    # Mostra as equipes numeradas, em tres colunas.
-    # Equipes indisponiveis aparecem com * no final.
     for i, equipe in enumerate(equipes, start=1):
         nome = equipe if rede.esta_disponivel(equipe) else equipe + "*"
         item = f"{i:>2}. {nome}"
@@ -322,8 +284,6 @@ def mostrar_lista_numerada(rede, equipes):
 
 
 def ler_equipe(rede, mensagem, equipes):
-    # Aceita o numero mostrado na lista ou o nome da equipe.
-    # Devolve SABER_MAIS se a pessoa digitar ?, ou None se a equipe nao existir.
     texto = input(mensagem).strip()
     if texto == SABER_MAIS:
         return SABER_MAIS
@@ -342,9 +302,6 @@ def ler_equipe(rede, mensagem, equipes):
 
 
 def tela_escolha(rede, chave, equipes, perguntas, cabecalho=None):
-    # Tela que pede uma ou mais equipes. Se a pessoa digitar ?,
-    # mostra a explicacao da opcao e depois volta para esta mesma tela.
-    # Devolve a lista de equipes escolhidas ou None se houve erro.
     while True:
         titulo_secao(TITULOS[chave])
         print("(Digite ? para saber mais sobre esta opcao)")
@@ -372,8 +329,6 @@ def tela_escolha(rede, chave, equipes, perguntas, cabecalho=None):
 
 
 def tela_exibicao(rede, chave, exibir):
-    # Tela que so mostra informacoes. No final, Enter volta ao menu
-    # e ? mostra a explicacao e depois exibe a mesma tela de novo.
     while True:
         titulo_secao(TITULOS[chave])
         print("(Digite ? para saber mais sobre esta opcao)")
@@ -397,7 +352,6 @@ def exibir_equipes(rede):
 
 
 def exibir_contatos(rede):
-    # Lista de adjacencia completa, inclusive de equipes indisponiveis.
     for equipe in rede.grafo.vertices():
         vizinhos = rede.grafo.vizinhos(equipe)
         if vizinhos:
@@ -539,20 +493,20 @@ def main():
             sobre_o_programa()
         elif opcao == "2":
             tela_exibicao(rede, "2", exibir_equipes)
-            continue  # essa tela ja tem a propria pausa
+            continue
         elif opcao == "3":
             opcao_vizinhos(rede)
         elif opcao == "4":
-            opcao_dfs(rede)          # busca em profundidade (DFS)
+            opcao_dfs(rede)
         elif opcao == "5":
-            opcao_menor_cadeia(rede)  # busca em largura (BFS)
+            opcao_menor_cadeia(rede)
         elif opcao == "6":
             opcao_indisponivel(rede)
         elif opcao == "7":
             opcao_disponivel(rede)
         elif opcao == "8":
             tela_exibicao(rede, "8", exibir_contatos)
-            continue  # essa tela ja tem a propria pausa
+            continue
         elif opcao == "0":
             print()
             print("Saindo... Ate logo!")
