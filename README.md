@@ -13,7 +13,7 @@ Dividimos o trabalho para que cada um ficasse com uma parte do código, uma part
 | Fernanda | TAD `Grafo` e a função `criar_rede()` (escolha das equipes e dos contatos) | Seção "Modelagem" | Consulta de vizinhos e lista de adjacência |
 | Ítalo | Classes `Pilha` e `Fila` e a função `dfs()` adaptada à regra | Seção "Como funcionam as buscas" (parte da DFS) | DFS a partir de Suporte e da equipe isolada (Ouvidoria) |
 | André | Regra do tema (classe `RedeEquipes`, equipes indisponíveis, vizinhos disponíveis) e o menu | Seções "Como executar" e "Regra aplicada" | Identificador inexistente e origem/destino indisponíveis |
-| Vitor Hugo | Função `bfs()` adaptada e `menor_rota()` (reconstrução do caminho e contagem de contatos) | Seção "Resultados dos cenários" | Cenários 1, 2 e 3 |
+| Vitor | Função `bfs()` adaptada e `menor_rota()` (reconstrução do caminho e contagem de contatos) | Seção "Resultados dos cenários" | Cenários 1, 2 e 3 |
 
 ## Como executar
 
