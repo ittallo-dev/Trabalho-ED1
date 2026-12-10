@@ -152,5 +152,5 @@ Financeiro esta indisponivel, nao da para chegar ate ela.
 Opção que não existe no menu:
 
 ```
-Opcao invalida.
+Opcao invalida.Escolha um numero do menu.
 ```
