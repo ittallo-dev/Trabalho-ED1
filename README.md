@@ -13,7 +13,7 @@ Dividimos o trabalho para que cada um ficasse com uma parte do código, uma part
 | Fernanda | TAD `Grafo` e a função `criar_rede()` (escolha das equipes e dos contatos) | Seção "Modelagem" | Consulta de vizinhos e lista de adjacência |
 | Ítalo | Classes `Pilha` e `Fila` e a função `dfs()` adaptada à regra | Seção "Como funcionam as buscas" (parte da DFS) | DFS a partir de Suporte e da equipe isolada (Ouvidoria) |
 | André | Regra do tema (classe `RedeEquipes`, equipes indisponíveis, vizinhos disponíveis) e o menu | Seções "Como executar" e "Regra aplicada" | Identificador inexistente e origem/destino indisponíveis |
-| Vitor | Função `bfs()` adaptada e `menor_rota()` (reconstrução do caminho e contagem de contatos) | Seção "Resultados dos cenários" | Cenários 1, 2 e 3 |
+| Vitor Hugo | Função `bfs()` adaptada e `menor_rota()` (reconstrução do caminho e contagem de contatos) | Seção "Resultados dos cenários" | Cenários 1, 2 e 3 |
 
 ## Como executar
 
@@ -56,6 +56,19 @@ O programa não salva nada em arquivo: toda vez que é aberto, a rede volta à c
 - A representação é por **lista de adjacência**, usando um dicionário em que cada equipe aponta para a lista dos seus contatos, igual ao TAD Grafo do material de estudo.
 - A Ouvidoria foi deixada sem nenhum contato de propósito, para mostrar uma equipe que a busca não alcança.
 
+Ao cadastrar um contato, a equipe é adicionada na lista da outra nos dois sentidos, e é isso que deixa o grafo não direcionado:
+
+```python
+def adicionar_aresta(self, a, b):
+    if not self.tem_vertice(a) or not self.tem_vertice(b):
+        return False
+    if a == b or b in self._adj[a]:
+        return False
+    self._adj[a].append(b)
+    self._adj[b].append(a)
+    return True
+```
+
 Contatos cadastrados (12 arestas):
 
 ```
@@ -75,11 +88,55 @@ Qualquer equipe pode ser tornada **indisponível** (opção 6) e depois voltar a
 - a DFS e a BFS **pulam** equipes indisponíveis, então nenhum caminho passa por elas;
 - se a origem ou o destino escolhido estiver indisponível, o programa avisa e não faz a busca.
 
+O filtro fica todo num método só, que a consulta de vizinhos, a DFS e a BFS usam no lugar de `grafo.vizinhos()`:
+
+```python
+def vizinhos_disponiveis(self, equipe):
+    resultado = []
+    for vizinho in self.grafo.vizinhos(equipe):
+        if self.esta_disponivel(vizinho):
+            resultado.append(vizinho)
+    return resultado
+```
+
 ## Como funcionam as buscas
 
 **DFS (opção 4):** usa uma pilha. Começa pela origem e vai empilhando os vizinhos disponíveis ainda não visitados. Um vértice pode ser empilhado mais de uma vez, mas o dicionário `visitados` garante que ele é processado uma única vez. O resultado é a lista das equipes alcançáveis a partir da origem.
 
+```python
+while not pilha.esta_vazia():
+    atual = pilha.desempilhar()
+    if atual not in visitados:
+        visitados[atual] = True
+        ordem.append(atual)
+        for vizinho in rede.vizinhos_disponiveis(atual):
+            if vizinho not in visitados:
+                pilha.empilhar(vizinho)
+```
+
 **BFS (opção 5):** usa uma fila e explora a rede em camadas. O dicionário `anterior` guarda de qual equipe cada uma foi descoberta. Para montar a cadeia, a função `menor_rota` sai do destino e vai seguindo os predecessores até a origem, depois inverte a lista. O número de contatos é o número de equipes da cadeia menos 1.
+
+Na `bfs()`, cada equipe nova é registrada em `anterior` no momento em que entra na fila:
+
+```python
+while not fila.esta_vazia():
+    atual = fila.desenfileirar()
+    for vizinho in rede.vizinhos_disponiveis(atual):
+        if vizinho not in anterior:
+            anterior[vizinho] = atual
+            fila.enfileirar(vizinho)
+```
+
+Na `menor_rota()`, o caminho é reconstruído de trás para frente (a origem tem `anterior` igual a `None`, e é aí que o laço para):
+
+```python
+rota = []
+atual = destino
+while atual is not None:
+    rota.append(atual)
+    atual = anterior[atual]
+rota.reverse()
+```
 
 ## Resultados dos cenários
 
@@ -152,5 +209,5 @@ Financeiro esta indisponivel, nao da para chegar ate ela.
 Opção que não existe no menu:
 
 ```
-Opcao invalida.Escolha um numero do menu.
+Opcao invalida.
 ```
